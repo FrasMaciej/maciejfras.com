@@ -1,0 +1,33 @@
+---
+import Icon from "./Icon.astro";
+import { content, githubProfile, linkedinProfile, type Language } from "../data/content";
+
+interface Props { lang: Language }
+const t = content[Astro.props.lang];
+const profiles = [
+  { name: "LinkedIn", icon: "linkedin", href: linkedinProfile, hint: t.contact.linkedin },
+  { name: "GitHub", icon: "github", href: githubProfile, hint: t.contact.github },
+] as const;
+---
+
+<footer class="site-footer" id="contact" aria-labelledby="contact-heading">
+  <div class="footer-main">
+    <div>
+      <h2 id="contact-heading">{t.contact.title}</h2>
+      <p>{t.contact.text}</p>
+    </div>
+    <div class="footer-profiles">
+      {profiles.map(({name, icon, href, hint}) => (
+        <a class:list={["social-link", `social-link--${icon}`]} href={href}>
+          <span class="social-symbol"><Icon name={icon} /></span>
+          <span><strong>{name}</strong><small>{hint}</small></span>
+          <span class="social-arrow"><Icon name="arrow" /></span>
+        </a>
+      ))}
+    </div>
+  </div>
+  <div class="footer-meta">
+    <span>© {new Date().getFullYear()} Maciej Fras <span class="footer-location">· {t.location}</span></span>
+    <a class="text-link" href="#top">{t.back} <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>

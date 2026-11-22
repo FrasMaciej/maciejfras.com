@@ -1,0 +1,55 @@
+---
+import ProjectCard from "./ProjectCard.astro";
+import { content, projectCategories, projects, type Language, type Project } from "../data/content";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = content[lang].projectPage;
+const categories = Object.keys(projectCategories) as Project["category"][];
+const filters = [
+  { id: "all", label: t.all, count: projects.length },
+  ...categories.map((id) => ({
+    id,
+    label: projectCategories[id][lang],
+    count: projects.filter((project) => project.category === id).length,
+  })),
+].filter(({ count }) => count > 0);
+---
+
+<section class="projects-section" aria-labelledby="collection-heading" data-collection>
+  <h2 class="sr-only" id="collection-heading">{t.collection}</h2>
+  <div class="filters" data-filters role="group" aria-label={t.filterLabel} hidden>
+    {filters.map(({ id, label, count }) => (
+      <button type="button" data-filter={id} data-result={t.result(count, projects.length)} aria-pressed={id === "all"} aria-controls="project-results">
+        {label} <span aria-hidden="true">{count}</span>
+      </button>
+    ))}
+  </div>
+  <p class="sr-only" role="status" data-result-status></p>
+  <div class="project-list" id="project-results">
+    {projects.map((project) => <ProjectCard project={project} lang={lang} />)}
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll("[data-collection]").forEach((collection) => {
+    const filters = collection.querySelector<HTMLElement>("[data-filters]");
+    const status = collection.querySelector("[data-result-status]");
+    if (!filters || !status) return;
+
+    const buttons = filters.querySelectorAll<HTMLButtonElement>("[data-filter]");
+    const cards = collection.querySelectorAll<HTMLElement>("[data-category]");
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const selected = button.dataset.filter;
+        buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        cards.forEach((card) => { card.hidden = selected !== "all" && card.dataset.category !== selected; });
+        status.textContent = button.dataset.result ?? "";
+      });
+    });
+    filters.hidden = false;
+  });
+</script>

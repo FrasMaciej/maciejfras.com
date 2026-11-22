@@ -1,0 +1,97 @@
+---
+import Layout from "../layouts/Layout.astro";
+import AudioWelcome from "./AudioWelcome.astro";
+import ExperienceTimeline from "./ExperienceTimeline.astro";
+import ProjectCollection from "./ProjectCollection.astro";
+import SignalArt from "./SignalArt.astro";
+import SiteFooter from "./SiteFooter.astro";
+import { content, type Language, type Page } from "../data/content";
+import { isLocal, localizedUrl, pagePath } from "../data/domains";
+
+interface Props {
+  lang: Language;
+  page: Page;
+  article?: { slug: string; title: string; summary: string };
+}
+
+const { lang, page, article } = Astro.props;
+const t = content[lang];
+const local = isLocal(Astro.url);
+const url = (target: Page = "home", locale: Language = lang) => {
+  if (local) return `${pagePath(target)}${locale === "pl" ? "?lang=pl" : ""}`;
+  return locale === lang ? pagePath(target) : localizedUrl(locale, target);
+};
+const navPages = ["projects", "about", "blog"] as const;
+---
+
+<Layout lang={lang} page={page} articleSlug={article?.slug} {...(article ? { title: `${article.title} — Maciej Fras`, description: article.summary } : t.meta[page])}>
+  <a class="skip-link" href="#main">{t.skip}</a>
+  <div class="site-shell" id="top">
+    <header class="site-header">
+      <a class="brand" href={url()} aria-current={page === "home" ? "page" : undefined}><span class="brand-mark" aria-hidden="true">mf.</span> Maciej Fras</a>
+      <nav class="main-nav" aria-label={t.nav.main}>
+        {navPages.map((target) => (
+          <a href={url(target)} aria-current={page === target ? "page" : undefined}>{t.nav[target]}</a>
+        ))}
+        <a href="#contact">{t.nav.contact}</a>
+      </nav>
+      <nav class="language-switch" aria-label={t.nav.language}>
+        <a href={url(page, "en")} lang="en" hreflang="en" aria-label="EN: English" aria-current={lang === "en" ? "true" : undefined}>EN</a>
+        <a href={url(page, "pl")} lang="pl" hreflang="pl" aria-label="PL: Polski" aria-current={lang === "pl" ? "true" : undefined}>PL</a>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <slot />
+      {page === "home" && (
+        <>
+          <header class="page-intro home-intro">
+            <div>
+              <p class="intro-fact">{t.role} · {t.location}</p>
+              <h1>Maciej Fras<span aria-hidden="true">.</span></h1>
+              <p class="page-deck">{t.homeIntro}</p>
+              <p class="home-interests">{t.homeInterests}</p>
+              <a class="project-cta" href={url("projects")}>{t.nav.projects} <span aria-hidden="true">→</span></a>
+            </div>
+            <SignalArt />
+          </header>
+          <AudioWelcome lang={lang} />
+        </>
+      )}
+
+      {page === "projects" && (
+        <>
+          <header class="page-intro"><h1>{t.projectPage.title}</h1></header>
+          <ProjectCollection lang={lang} />
+          <AudioWelcome lang={lang} />
+        </>
+      )}
+
+      {page === "about" && (
+        <>
+          <header class="page-intro">
+            <h1>{t.aboutPage.title}</h1>
+            <p class="page-deck">{t.aboutPage.intro}</p>
+          </header>
+          <ExperienceTimeline lang={lang} />
+          <section class="section-block" id="education" aria-labelledby="education-heading">
+            <h2 id="education-heading">{t.education.title}</h2>
+            <div class="fact-row">
+              <h3>{t.education.field}</h3>
+              <p>{t.education.university}</p>
+              <ul class="degree-list" role="list">
+                <li>{t.education.masters} · <time datetime="2025">2025</time> <a class="text-link" href={`${url("projects")}#cloud-security`}>{t.education.thesis}</a></li>
+                <li>{t.education.bachelors} · <time datetime="2024">2024</time> <a class="text-link" href={`${url("projects")}#starjobs`}>{t.education.engineeringThesis}</a></li>
+              </ul>
+            </div>
+            <div class="fact-row">
+              <h3>{t.education.certification}</h3>
+              <p>{t.education.earned} <time datetime="2025-02">{t.education.earnedDate}</time></p>
+            </div>
+          </section>
+        </>
+      )}
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+</Layout>

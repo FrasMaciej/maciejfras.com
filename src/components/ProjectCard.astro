@@ -1,0 +1,38 @@
+---
+import type { Language, Project } from "../data/content";
+import { thesisPdfs } from "../data/thesis-pdfs";
+import Icon from "./Icon.astro";
+
+interface Props {
+  project: Project;
+  lang: Language;
+}
+
+const { project, lang } = Astro.props;
+const titleId = `${project.id}-heading`;
+const documents = project.thesis ? thesisPdfs(project.id, lang) : [];
+const icon = project.category === "research" ? "cloud" : project.id === "starjobs" ? "people" : project.category === "web" ? "web" : "code";
+---
+
+<article class="project-card" id={project.id} aria-labelledby={titleId} data-category={project.category}>
+  <div class="project-title">
+    <span class:list={["section-symbol", `section-symbol--${icon}`]}><Icon name={icon} /></span>
+    <p class="entry-meta">{project.label[lang]}</p>
+    <h3 id={titleId}>{project.name[lang]}</h3>
+  </div>
+  <div class="project-copy">
+    <p>{project.summary[lang]}</p>
+    <p class="project-notes">{project.notes[lang]}</p>
+    {project.tools.length > 0 && <p class="entry-meta tech-line">{project.tools.join(" · ")}</p>}
+    {((project.links?.length ?? 0) > 0 || documents.length > 0) && (
+      <div class="inline-links">
+        {project.links?.map(({ href, label }) => (
+          <a class="text-link" href={href}>{label[lang]} <span aria-hidden="true">↗</span></a>
+        ))}
+        {documents.map(({ href, locale, label }) => (
+          <a class="text-link" href={href} hreflang={locale} type="application/pdf" aria-label={`${label} — ${project.name[lang]}`}>{label} <span aria-hidden="true">↗</span></a>
+        ))}
+      </div>
+    )}
+  </div>
+</article>

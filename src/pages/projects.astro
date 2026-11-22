@@ -1,0 +1,6 @@
+---
+import Portfolio from "../components/Portfolio.astro";
+import { languageForUrl } from "../data/domains";
+---
+
+<Portfolio lang={languageForUrl(Astro.url)} page="projects" />

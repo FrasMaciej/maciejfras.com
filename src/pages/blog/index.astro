@@ -1,0 +1,22 @@
+---
+import Portfolio from "../../components/Portfolio.astro";
+import { blogDate, blogPosts } from "../../data/blog";
+import { isLocal, languageForUrl } from "../../data/domains";
+
+const lang = languageForUrl(Astro.url);
+const posts = await blogPosts(lang);
+const query = isLocal(Astro.url) && lang === "pl" ? "?lang=pl" : "";
+---
+
+<Portfolio page="blog" lang={lang}>
+  <header class="page-intro"><h1>Blog</h1></header>
+  {posts.length ? (
+    <ul class="blog-list">
+      {posts.map((post) => <li>
+        <time class="entry-meta" datetime={post.publishedAt}>{blogDate(lang, post.publishedAt)}</time>
+        <h2><a href={`/blog/${post.slug}/${query}`}>{post.title}</a></h2>
+        <p>{post.summary}</p>
+      </li>)}
+    </ul>
+  ) : <p class="blog-empty">{lang === "pl" ? "Nie ma jeszcze wpisów po polsku." : "No posts in English yet."}</p>}
+</Portfolio>

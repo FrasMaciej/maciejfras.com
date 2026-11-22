@@ -1,0 +1,20 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"compatibility_date": "2026-11-01",
+	"compatibility_flags": ["global_fetch_strictly_public"],
+	"name": "maciejfras-website",
+	"workers_dev": false,
+	"routes": [
+		{ "pattern": "maciejfras.com", "custom_domain": true },
+		{ "pattern": "maciejfras.pl/*", "zone_name": "maciejfras.pl" }
+	],
+	"main": "@astrojs/cloudflare/entrypoints/server",
+	"kv_namespaces": [{ "binding": "BLOG", "id": "0743fc7e764d44f1b24c57189b73478e" }],
+	"assets": {
+		"directory": "./dist",
+		"binding": "ASSETS"
+	},
+	"observability": {
+		"enabled": true
+	}
+}

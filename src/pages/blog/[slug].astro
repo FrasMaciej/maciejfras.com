@@ -1,0 +1,24 @@
+---
+import MarkdownIt from "markdown-it";
+import Portfolio from "../../components/Portfolio.astro";
+import { blogDate, blogPosts } from "../../data/blog";
+import { isLocal, languageForUrl } from "../../data/domains";
+
+const lang = languageForUrl(Astro.url);
+const post = (await blogPosts(lang)).find(({ slug }) => slug === Astro.params.slug);
+if (!post) return new Response(lang === "pl" ? "Nie znaleziono wpisu." : "Post not found.", { status: 404 });
+const body = new MarkdownIt({ html: false }).render(post.body);
+const back = isLocal(Astro.url) && lang === "pl" ? "/blog/?lang=pl" : "/blog/";
+---
+
+<Portfolio page="blog" lang={lang} article={post}>
+  <article class="blog-post">
+    <header class="page-intro">
+      <a class="text-link" href={back}>← {lang === "pl" ? "Wszystkie wpisy" : "All posts"}</a>
+      <h1>{post.title}</h1>
+      <time class="entry-meta" datetime={post.publishedAt}>{blogDate(lang, post.publishedAt)}</time>
+      <p class="page-deck">{post.summary}</p>
+    </header>
+    <div class="blog-body" set:html={body} />
+  </article>
+</Portfolio>

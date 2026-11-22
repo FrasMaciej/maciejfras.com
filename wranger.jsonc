@@ -1,8 +1,0 @@
-{
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "maciejfras-website",
-  "compatibility_date": "2026-11-07",
-  "assets": {
-    "directory": "./dist"
-  }
-}

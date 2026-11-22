@@ -1,18 +1,55 @@
 ---
-import '../styles/global.css';
+import "../styles/global.css";
+import type { Language, Page } from "../data/content";
+import { localizedUrl } from "../data/domains";
+
+interface Props {
+  lang: Language;
+  title: string;
+  description: string;
+  page: Page;
+  articleSlug?: string;
+}
+
+const { lang, title, description, page, articleSlug } = Astro.props;
+const canonical = localizedUrl(lang, articleSlug ? `blog/${articleSlug}` : page);
+const socialImage = new URL("/social-card.jpg", canonical).href;
+const imageAlt = lang === "en"
+  ? "Maciej Fras, software engineer in Wrocław"
+  : "Maciej Fras — Software Engineer · Wrocław";
 ---
 
 <!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/monogram.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content="Maciej Fras — a small corner of the internet for things I build, learn, and explore." />
-		<title>Maciej Fras</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/monogram.svg" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#141821" />
+    <link rel="canonical" href={canonical} />
+    {!articleSlug && <>
+      <link rel="alternate" hreflang="en" href={localizedUrl("en", page)} />
+      <link rel="alternate" hreflang="pl" href={localizedUrl("pl", page)} />
+      <link rel="alternate" hreflang="x-default" href={localizedUrl("en", page)} />
+    </>}
+    <meta property="og:type" content={articleSlug ? "article" : "website"} />
+    <meta property="og:site_name" content="Maciej Fras" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === "en" ? "en_US" : "pl_PL"} />
+    {!articleSlug && <meta property="og:locale:alternate" content={lang === "en" ? "pl_PL" : "en_US"} />}
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
 </html>

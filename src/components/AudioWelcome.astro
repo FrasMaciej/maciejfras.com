@@ -1,0 +1,26 @@
+---
+import { content, type Language } from "../data/content";
+import Icon from "./Icon.astro";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = content[lang].audio;
+---
+
+<section class="audio-welcome" aria-labelledby="audio-heading">
+  <div class="audio-heading">
+    <span class="section-symbol"><Icon name="audio" /></span>
+    <div>
+      <h2 id="audio-heading">{t.title}</h2>
+      <p class="entry-meta">{t.label}</p>
+    </div>
+  </div>
+  <audio controls preload="none" src={`/audio/${lang}.mp3`} aria-labelledby="audio-heading"></audio>
+  <details class="audio-transcript">
+    <summary>{t.transcriptLabel}</summary>
+    {t.transcript.map((paragraph) => <p>{paragraph}</p>)}
+  </details>
+</section>

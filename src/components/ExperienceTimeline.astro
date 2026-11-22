@@ -1,0 +1,35 @@
+---
+import { content, experience, type Language } from "../data/content";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
+const dateFormat = new Intl.DateTimeFormat(lang, { month: "long", year: "numeric", timeZone: "UTC" });
+const month = (value: string) => dateFormat.format(new Date(`${value}-01T00:00:00Z`));
+---
+
+<section class="section-block" id="experience" aria-labelledby="experience-heading">
+  <h2 id="experience-heading">{t.experience.title}</h2>
+  <ol class="timeline" role="list">
+    {experience.map((job) => (
+      <li class="timeline-entry">
+        <div class="timeline-role">
+          <p class="entry-meta">
+            <time datetime={job.from}>{month(job.from)}</time>
+            {" – "}
+            {job.to ? <time datetime={job.to}>{month(job.to)}</time> : t.experience.present}
+          </p>
+          <h3>{job.company}</h3>
+          <p class="job-title">{t.role}</p>
+        </div>
+        <div>
+          <p>{job.focus[lang]}</p>
+          <p class="entry-meta tech-line">{job.stack.join(" · ")}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
