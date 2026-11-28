@@ -87,6 +87,14 @@ h3 { font-size: 1.25rem; }
 .inline-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.1rem; }
 .inline-links a { display: inline-flex; align-items: center; gap: 0.35em; min-height: 1.75rem; }
 
+.contact-form { display: grid; gap: 0.9rem; margin-bottom: 2.5rem; }
+.contact-form label { display: grid; gap: 0.3rem; font-weight: 600; }
+.contact-form :is(input, textarea) { width: 100%; padding: 0.65rem 0.8rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--tint); font-weight: 400; }
+.contact-form textarea { resize: vertical; }
+.contact-form button { justify-self: start; margin-top: 0.2rem; cursor: pointer; }
+.contact-feedback { color: var(--mint); }
+.contact-feedback--error { color: #ffb6c2; }
+
 .project-list, .timeline { border-top: 1px solid var(--line); }
 .project-card, .timeline-entry {
   display: grid;
@@ -165,7 +173,7 @@ h3 { font-size: 1.25rem; }
   :root { scroll-padding-top: 6.4rem; }
   .site-header { gap: 0 0.75rem; padding-block: 0.55rem; }
   .brand { flex-basis: 100%; }
-  .main-nav { gap: min(2.8vw, 1rem); margin-inline-end: auto; }
+  .main-nav { flex-wrap: wrap; gap: 0 clamp(0.45rem, 2vw, 1rem); margin-inline-end: auto; }
   .language-switch { padding-inline-start: 0.55rem; }
   .project-card, .timeline-entry { grid-template-columns: minmax(0, 1fr); padding-inline: 0.35rem; }
   .home-intro, .audio-welcome { grid-template-columns: minmax(0, 1fr); }
@@ -176,4 +184,9 @@ h3 { font-size: 1.25rem; }
 @media (max-width: 29rem) {
   .footer-profiles { grid-template-columns: minmax(0, 1fr); }
   .footer-location { display: none; }
+}
+
+@media (max-width: 28rem) {
+  .main-nav { flex-basis: 100%; }
+  :root { scroll-padding-top: 8.9rem; }
 }

@@ -1,0 +1,32 @@
+---
+import { content, type Language } from "../data/content";
+import { talks } from "../data/talks";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = content[lang].speaking;
+const format = new Intl.DateTimeFormat(lang, { dateStyle: "long", timeZone: "UTC" });
+---
+
+<header class="page-intro" id="speaking"><h1>{t.title}</h1></header>
+<div class="projects-section">
+  <ol class="timeline" role="list">
+    {talks.map((talk) => (
+      <li class="timeline-entry" id={talk.id}>
+        <div class="timeline-role">
+          <p class="entry-meta"><time datetime={talk.date}>{format.format(new Date(talk.date))}</time></p>
+          <h3>{talk.event}</h3>
+          <p class="job-title">{talk.venue[lang]}</p>
+        </div>
+        <div>
+          <p><strong>{talk.title[lang]}</strong></p>
+          <p class="project-notes">{talk.description[lang]}</p>
+          <p class="tech-line"><a class="text-link" href={talk.source}>{t.program}<span class="sr-only"> — {talk.event}</span></a></p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>

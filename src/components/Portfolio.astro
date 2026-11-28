@@ -21,7 +21,7 @@ const url = (target: Page = "home", locale: Language = lang) => {
   if (local) return `${pagePath(target)}${locale === "pl" ? "?lang=pl" : ""}`;
   return locale === lang ? pagePath(target) : localizedUrl(locale, target);
 };
-const navPages = ["projects", "about", "blog"] as const;
+const navPages = ["projects", "about", "speaking", "blog", "contact"] as const;
 ---
 
 <Layout lang={lang} page={page} articleSlug={article?.slug} {...(article ? { title: `${article.title} — Maciej Fras`, description: article.summary } : t.meta[page])}>
@@ -33,7 +33,6 @@ const navPages = ["projects", "about", "blog"] as const;
         {navPages.map((target) => (
           <a href={url(target)} aria-current={page === target ? "page" : undefined}>{t.nav[target]}</a>
         ))}
-        <a href="#contact">{t.nav.contact}</a>
       </nav>
       <nav class="language-switch" aria-label={t.nav.language}>
         <a href={url(page, "en")} lang="en" hreflang="en" aria-label="EN: English" aria-current={lang === "en" ? "true" : undefined}>EN</a>

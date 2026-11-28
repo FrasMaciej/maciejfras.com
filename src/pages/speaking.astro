@@ -1,0 +1,11 @@
+---
+import Portfolio from "../components/Portfolio.astro";
+import Speaking from "../components/Speaking.astro";
+import { languageForUrl } from "../data/domains";
+
+const lang = languageForUrl(Astro.url);
+---
+
+<Portfolio lang={lang} page="speaking">
+  <Speaking lang={lang} />
+</Portfolio>

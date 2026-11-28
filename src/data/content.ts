@@ -1,5 +1,5 @@
 export type Language = "en" | "pl";
-export type Page = "home" | "projects" | "about" | "blog";
+export type Page = "home" | "projects" | "about" | "speaking" | "blog" | "contact";
 type Localized = Record<Language, string>;
 
 export const githubProfile = "https://github.com/FrasMaciej";
@@ -21,11 +21,13 @@ export const content = {
       about: {
         title: "About — Maciej Fras",
         description:
-          "Maciej Fras’s software engineering experience at Vonage, Capgemini, and Comarch, plus education and certification.",
+          "Maciej Fras’s software engineering experience, education, and certification.",
       },
+      speaking: { title: "Conferences & talks — Maciej Fras", description: "Conference and meetup talks by Maciej Fras." },
       blog: { title: "Blog — Maciej Fras", description: "Posts by Maciej Fras." },
+      contact: { title: "Contact — Maciej Fras", description: "Get in touch with Maciej Fras on LinkedIn or see his work on GitHub." },
     },
-    nav: { main: "Main navigation", language: "Language", projects: "Projects", about: "About", blog: "Blog", contact: "Contact" },
+    nav: { main: "Main navigation", language: "Language", projects: "Projects", about: "About", speaking: "Talks", blog: "Blog", contact: "Contact" },
     skip: "Skip to content",
     role: "Software Engineer",
     location: "Wrocław, Poland",
@@ -52,6 +54,7 @@ export const content = {
       intro: "I have professional experience as a Fullstack Developer, building user interfaces, developing backend services, and working with cloud infrastructure. I enjoy being involved in the entire project lifecycle from initial discussions about user needs, through design and implementation, to deployment, ongoing support, documentation, and presenting the results.",
     },
     experience: { title: "Experience", present: "present" },
+    speaking: { title: "Conferences & talks", program: "Event program" },
     education: {
       title: "Education & certification",
       field: "Computer Engineering",
@@ -87,11 +90,13 @@ export const content = {
       about: {
         title: "O mnie — Maciej Fras",
         description:
-          "Doświadczenie Macieja Frasa w Vonage, Capgemini i Comarchu oraz informacje o studiach i certyfikacie.",
+          "Doświadczenie zawodowe, wykształcenie i certyfikat Macieja Frasa.",
       },
+      speaking: { title: "Konferencje i wystąpienia — Maciej Fras", description: "Wystąpienia Macieja Frasa na konferencjach i spotkaniach branżowych." },
       blog: { title: "Blog — Maciej Fras", description: "Wpisy Macieja Frasa." },
+      contact: { title: "Kontakt — Maciej Fras", description: "Skontaktuj się z Maciejem Frasem przez LinkedIn lub zobacz jego projekty na GitHubie." },
     },
-    nav: { main: "Nawigacja główna", language: "Język", projects: "Projekty", about: "O mnie", blog: "Blog", contact: "Kontakt" },
+    nav: { main: "Nawigacja główna", language: "Język", projects: "Projekty", about: "O mnie", speaking: "Wystąpienia", blog: "Blog", contact: "Kontakt" },
     skip: "Przejdź do treści",
     role: "Inżynier oprogramowania",
     location: "Wrocław, Polska",
@@ -118,6 +123,7 @@ export const content = {
       intro: "Mam doświadczenie zawodowe jako Fullstack: tworzę interfejsy, rozwijam usługi backendowe i pracuję z infrastrukturą chmurową. Lubię zajmować się projektem od pierwszej rozmowy o potrzebach użytkowników aż po wdrożenie wraz ze wsparciem, dokumentacją i prezentacją.",
     },
     experience: { title: "Doświadczenie", present: "obecnie" },
+    speaking: { title: "Konferencje i wystąpienia", program: "Program wydarzenia" },
     education: {
       title: "Studia i certyfikat",
       field: "Informatyka Techniczna",
@@ -199,6 +205,22 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: "ak-visual",
+    category: "web",
+    name: { en: "AK Visual", pl: "AK Visual" },
+    label: { en: "Interior design portfolio", pl: "Portfolio projektów wnętrz" },
+    summary: {
+      en: "I built a portfolio for AK Visual to showcase selected interior design projects and their details.",
+      pl: "Stworzyłem stronę dla AK Visual, która prezentuje wybrane projekty wnętrz i ich detale.",
+    },
+    notes: {
+      en: "The site runs on Next.js and is hosted on Vercel. Payload CMS lets the team update the portfolio from an admin panel without editing code.",
+      pl: "Strona działa w Next.js i jest wdrożona na Vercelu. Panel Payload CMS pozwala aktualizować portfolio bez zmian w kodzie.",
+    },
+    tools: ["Next.js", "Payload CMS", "Vercel"],
+    links: [{ href: "https://ak-visual.vercel.app/", label: { en: "Visit AK Visual", pl: "Odwiedź AK Visual" } }],
+  },
   {
     id: "cloud-security",
     category: "research",

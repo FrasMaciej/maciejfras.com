@@ -1,0 +1,65 @@
+---
+import Portfolio from "../components/Portfolio.astro";
+import { content, githubProfile, linkedinProfile } from "../data/content";
+import { emptyFields, limits, submitContact } from "../data/contact-form";
+import { languageForUrl } from "../data/domains";
+
+const lang = languageForUrl(Astro.url);
+const t = content[lang];
+const copy = lang === "pl" ? {
+  name: "Imię i nazwisko", email: "Twój adres e-mail", message: "Wiadomość", send: "Wyślij wiadomość",
+  sent: "Wiadomość została wysłana. Dziękuję!",
+  invalid: "Sprawdź, czy wszystkie pola są poprawnie wypełnione.",
+  rateLimited: "Zbyt wiele prób. Spróbuj ponownie za minutę.",
+  unavailable: "Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz do mnie na LinkedIn.",
+} : {
+  name: "Name", email: "Your email", message: "Message", send: "Send message",
+  sent: "Your message was sent. Thank you!",
+  invalid: "Please check that all fields are filled in correctly.",
+  rateLimited: "Too many attempts. Please try again in a minute.",
+  unavailable: "Your message couldn’t be sent. Try again or reach me on LinkedIn.",
+};
+
+Astro.response.headers.set("Cache-Control", "no-store");
+const action = new URL(Astro.url);
+action.searchParams.delete("sent");
+const formUrl = action.pathname + action.search;
+const result = Astro.request.method === "POST" ? await submitContact(Astro.request, Astro.url.origin) : null;
+if (result && !result.error) {
+  action.searchParams.set("sent", "1");
+  return Astro.redirect(action.pathname + action.search, 303);
+}
+if (result) Astro.response.status = result.status;
+const fields = result?.fields ?? emptyFields;
+---
+
+<Portfolio lang={lang} page="contact">
+  <header class="page-intro">
+    <h1>{t.nav.contact}</h1>
+    <p class="page-deck">{t.contact.text}</p>
+    <div class="inline-links tech-line">
+      <a class="text-link" href={linkedinProfile}>{t.contact.linkedin} (LinkedIn)</a>
+      <a class="text-link" href={githubProfile}>{t.contact.github} (GitHub)</a>
+    </div>
+  </header>
+  <form class="contact-form" action={formUrl} method="post">
+    {result?.error && <p id="form-feedback" class="contact-feedback contact-feedback--error" role="alert">{copy[result.error]}</p>}
+    {!result && Astro.url.searchParams.get("sent") === "1" && <p class="contact-feedback" role="status">{copy.sent}</p>}
+    <label>
+      {copy.name}
+      <input name="name" autocomplete="name" required maxlength={limits.name} value={fields.name} />
+    </label>
+    <label>
+      {copy.email}
+      <input name="email" type="email" autocomplete="email" required maxlength={limits.email} value={fields.email} />
+    </label>
+    <label>
+      {copy.message}
+      <textarea name="message" rows="6" required maxlength={limits.message}>{fields.message}</textarea>
+    </label>
+    <div hidden>
+      <label>Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+    </div>
+    <button class="project-cta" type="submit">{copy.send}</button>
+  </form>
+</Portfolio>

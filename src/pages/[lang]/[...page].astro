@@ -3,7 +3,7 @@ import { isLocal, localizedUrl, pagePath } from "../../data/domains";
 const { lang, page = "home" } = Astro.params;
 if (
   (lang !== "en" && lang !== "pl") ||
-  !["home", "projects", "about"].includes(page)
+  !["home", "projects", "about", "speaking", "contact"].includes(page)
 ) {
   return new Response("Not found", { status: 404 });
 }
